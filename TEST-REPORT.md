@@ -4,7 +4,18 @@
 
 Version avec six thèmes et jusqu’à 100 résultats distincts. Dernier passage local : **22 tests réussis, zéro échec**. Aux 15 tests précédents s’ajoutent sept contrôles : 100 suites uniques conservant le départ et le niveau ; variation entre les six thèmes ; respect du répertoire maîtrisé et de la tonalité ; recherche limitée sans doublons inventés ; pagination et chargement sans mutation préalable du brouillon ; départ depuis le manche et invalidation des résultats après changement de réglage ; limite de sept accords de départ et filtre maîtrisé vide.
 
-Ces nouveaux contrôles sont exécutés avec le DOM simulé du banc Node. Les tests Chrome documentés ci-dessous concernent la version précédente et ne constituent pas une validation des nouvelles commandes du générateur. Le compte rendu final de la publication accompagne cette version après contrôle de la page en ligne.
+Ces nouveaux contrôles automatisés sont exécutés avec le DOM simulé du banc Node. Le générateur a également été vérifié dans Chrome Windows après publication du commit distant `3d94a08` :
+
+- Ouverture de l’onglet Générateur et reprise des quatre accords du brouillon.
+- Choix Rap sombre et génération réelle de **100 propositions**, de six accords chacune, départ conservé.
+- Écoute d’une proposition : bouton passé à Arrêter et carte mise en évidence ; arrêt testé. Le son audible n’a pas été évalué.
+- Retour dans Composer après préécoute : le brouillon contient toujours ses quatre accords, sans remplacement.
+- Ouverture des diagrammes et du détail des déplacements par corde.
+- Pagination : passage de la page 1/10 à la page 2/10, idées 11 à 20 affichées.
+- Chargement de l’idée 20 : compositeur passé à six accords et titre « Rap sombre · idée 20 ».
+- Contrôle visuel du départ et des six thèmes à **390 px** dans Chrome : texte, sélecteurs et navigation à quatre onglets lisibles, sans débordement constaté sur les vues inspectées. Simulation de largeur uniquement ; Safari iOS non testé.
+
+Le workflow https://github.com/s97faitdestest/chordlab/actions/runs/50044208557 a réussi à sa deuxième tentative. La première avait terminé les tests et créé l’archive, mais l’étape de déploiement ne retrouvait pas encore cette archive ; relance réussie sans changement du code. L’activation du nouveau cache a nécessité de fermer puis rouvrir l’onglet ChordLab. Les tests Chrome historiques ci-dessous concernent les fonctionnalités de la version précédente.
 
 ## Périmètre et conclusion
 
