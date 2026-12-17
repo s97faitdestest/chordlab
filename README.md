@@ -62,3 +62,13 @@ Source Apple : https://support.apple.com/guide/iphone/turn-a-website-into-an-app
 ## État de validation
 
 Voir `TEST-REPORT.md`. Les 15 tests Node sont réussis, ainsi que le premier workflow GitHub Actions. Des interactions réelles, les rendus 320/390/430 px et le rechargement hors ligne ont été vérifiés dans Chrome. Safari iOS, l’installation sur iPhone et la qualité sonore audible restent à vérifier.
+# Utilisation simplifiée
+
+Le bouton ChordLab en haut de page ouvre l’accueil : identifier un accord, jouer un morceau ou composer pas à pas. Le mode débutant est actif par défaut ; sa préférence est conservée sur l’appareil.
+
+Le parcours guidé propose de zéro à trois accords de départ, une ambiance et trois suites au maximum. « Choisir et jouer » charge la suite ; « Voir d’autres idées » ouvre le générateur complet. Les accords disponibles et le filtre des positions maîtrisées peuvent limiter le nombre de résultats.
+
+« Vue Jouer » dans Composer affiche l’accord actuel, le suivant et les temps avant le changement. Les commandes lecture/boucle/tempo restent accessibles. « Passage et réglages » permet de choisir une plage d’accords, répéter deux accords et ralentir à 60 BPM. La lecture s’arrête quand la page est masquée.
+
+Le brouillon est sauvegardé localement à chaque modification. L’annulation conserve jusqu’à 20 modifications de la progression durant la session ; elle ne remplace pas l’export JSON. Le répertoire comporte 10 motifs de morceaux et classe les fiches par nombre de nouvelles positions à apprendre. Les tests automatisés actuels sont au nombre de 31 ; consulter TEST-REPORT.md pour les vérifications et leurs limites.
+
