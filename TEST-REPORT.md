@@ -107,3 +107,13 @@ Commande : `node --test tests/*.test.cjs` depuis ce dossier. Deux fichiers de te
 ## Prochaine étape nécessaire
 
 Effectuer les scénarios Safari iPhone et installation sur l’écran d’accueil, vérifier le son audible et l’import/export réel, puis corriger et retester toute anomalie observée. La validation iPhone ne peut pas être déclarée depuis Chrome Windows.
+# Répertoire de morceaux — 17 décembre 2026
+
+10 motifs d'étude : pop/rock, rap/hip-hop, classique, soul et folk. Accords simplifiés/transposés explicitement signalés, sources pédagogiques accessibles depuis chaque fiche. La mélodie du thème de Beethoven est proposée ; les autres écoutes jouent les accords seuls.
+
+Tests automatisés : **25/25 réussis** (`node --test tests/*.test.cjs`). Nouveaux contrôles : toutes les variantes correspondent à des positions valides du catalogue ; recherche et filtres de genre/accords maîtrisés ; chargement du motif dans Composer ; départ du générateur conservant la composition ; mémorisation sans doublons ; programmation des notes de mélodie à 96 BPM sans modifier le brouillon. Cache PWA étendu au répertoire.
+
+La programmation audio est testée avec un double Web Audio ; ce contrôle ne constitue pas une écoute humaine. Safari/iOS sur appareil réel reste à vérifier.
+
+Vérification Chrome sur URL HTTPS : répertoire de 10 morceaux affiché, filtre Rap / hip-hop ramenant à 2 morceaux, boutons de préécoute passant à Arrêter puis revenant à Écouter les accords, chargement de Gangsta’s Paradise dans Composer avec C–Am–B7–Em, tonalité Mi mineur et titre d'étude. Contrôle visuel à largeur de fenêtre 659 px : fiches en une colonne et commandes lisibles. Ce contrôle ne remplace pas un test mobile réel. Déploiement GitHub Actions réussi : [run 50078048197](https://github.com/s97faitdestest/chordlab/actions/runs/50078048197).
+
