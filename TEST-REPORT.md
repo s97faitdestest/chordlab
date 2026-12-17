@@ -125,3 +125,5 @@ Tests automatisés : **31/31 réussis**. Les six nouveaux scénarios vérifient 
 
 La lecture utilise Web Audio ; les tests de programmation utilisent un double de cette API. Aucun test Safari sur iPhone réel n’est revendiqué.
 
+Chrome réel, URL HTTPS, émulation 390 × 844 : accueil à trois entrées, passage des trois étapes, sélection du thème Rap sombre, génération de trois idées et chargement d’une idée dans la vue Jouer vérifiés. Lecture démarrée et arrêtée ; accord courant et décompte observés pendant la lecture. Une première disposition plaçait les commandes trop bas : corrigée avec une barre permanente lecture/boucle/tempo et les réglages de passage repliés. Tests automatisés relancés après correction : 31/31. Premier déploiement de cette évolution réussi : [run 50103367427](https://github.com/s97faitdestest/chordlab/actions/runs/50103367427).
+
