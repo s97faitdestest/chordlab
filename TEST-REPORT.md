@@ -4,7 +4,13 @@
 
 Source auditée : `ChordLab.html`, fournie localement par l’utilisateur (34 243 octets). L’original a été conservé sans modification dans le dossier parent. Projet amélioré : ce dossier `chordlab`.
 
-**15 tests automatisés réussis, zéro échec. La validation finale n’est pas acquise : aucun test visuel ou fonctionnel dans un vrai navigateur n’a abouti et aucune URL HTTPS n’est publiée.**
+**15 tests automatisés réussis, zéro échec. Le site est publié en HTTPS et des tests réels dans Chrome sont désormais réussis. Safari iOS et l’installation sur iPhone restent non validés.**
+
+Application : https://s97faitdestest.github.io/chordlab/
+
+Dépôt public : https://github.com/s97faitdestest/chordlab
+
+Premier workflow réussi : https://github.com/s97faitdestest/chordlab/actions/runs/50036395680 (commit 4645da0).
 
 Les tests exécutent réellement le JavaScript et ses gestionnaires d’événements dans Node, avec un DOM simulé et des doubles pour le stockage, les minuteries, le cache et Web Audio. Ils ne reproduisent pas les interactions tactiles, le rendu CSS, le matériel audio ni les restrictions Safari.
 
@@ -47,26 +53,40 @@ Commande : `node --test tests/*.test.cjs` depuis ce dossier. Deux fichiers de te
 | 14 | Présence des ressources PWA, dimensions PNG, syntaxe de la version portable | Réussi, contrôle statique |
 | 15 | Installation du cache, suppression ciblée des anciens caches et navigation hors ligne | Réussi avec service worker simulé |
 
-## Tentatives de validation bloquées
+## Limites initiales rencontrées, puis contournées par la session Chrome autorisée
 
 - Le serveur Node a été lancé, mais les requêtes vers `localhost` et `127.0.0.1:4173` ont échoué ou expiré depuis l’environnement. Le navigateur intégré a affiché `ERR_CONNECTION_TIMED_OUT`.
 - Le navigateur intégré refuse les URL `file:`. Cette restriction a été respectée ; aucun contournement n’a été utilisé.
 - Une session Chrome invité a été ouverte, mais un écran de choix du moteur de recherche a bloqué la navigation. Aucun réglage du navigateur n’a été changé.
 - Aucun iPhone, simulateur iOS ou moteur WebKit de test n’est disponible dans les outils utilisés. La préparation PWA n’équivaut pas à une validation sur Safari.
-- Le connecteur GitHub reconnaît le compte `s97faitdestest` mais ne fournit pas d’action de création de dépôt et n’a listé aucun dépôt accessible. GitHub CLI n’est pas authentifié. Aucun dépôt distant n’a été créé.
+- Le connecteur GitHub reconnaît le compte `s97faitdestest` mais ne fournit pas d’action de création de dépôt et n’a listé aucun dépôt accessible. GitHub CLI n’est pas authentifié. Cette limitation a ensuite été résolue par la création et le transfert des fichiers dans Chrome. Le connecteur reste limité en écriture (403) ; les changements distants ont été effectués via l’interface GitHub.
 
-## Matrice finale à compléter
+## Tests réels exécutés dans Chrome Windows
+
+- Ouverture de l’URL HTTPS : interface affichée, boutons actifs.
+- Exemple Em/Em7 : deux accords ajoutés ; déplacement vers la droite : ordre Em7/Em constaté.
+- Génération : suite étendue à quatre accords, suggestions actualisées.
+- Composition « Test ChordLab HTTPS » enregistrée et retrouvée après rechargement.
+- Manche : cases 2 des cordes La et Ré sélectionnées, identification Em et notes E/G/B constatées.
+- Mémorisation : compteur passé de zéro à une position maîtrisée et bouton « Déjà maîtrisé ».
+- Écouter : action déclenchée sans message d’échec ; lecture de progression : bouton passé à « Arrêter », puis retour à « Jouer la suite » après arrêt. Aucun enregistrement audio n’a pu être obtenu ; son audible et précision temporelle non évalués.
+- Boucle : état activé vérifié dans l’interface. Le franchissement réel d’un tour reste couvert uniquement par le test automatisé.
+- Capture visuelle à 390 px : compositeur et navigation lisibles. Captures à 320 et 430 px : manche contenu dans sa zone de défilement, page et navigation lisibles. Tests limités aux vues affichées ; pas d’audit exhaustif de tous les écrans.
+- DevTools « Offline », puis rechargement : application et accord maîtrisé affichés. Profil réseau ensuite rétabli à « No throttling » et DevTools fermé.
+- Console : erreur de favicon 404 et avertissement de balise mobile obsolète identifiés. Ajout du favicon et de la balise standard, puis incrément du cache pour publication corrective. Aucun autre défaut fonctionnel observé pendant ces scénarios.
+
+## Matrice restante
 
 | Plateforme et scénario | Statut |
 | --- | --- |
-| Chrome ordinateur : navigation, composition, sauvegarde, import/export réel | À tester |
-| Largeurs 320, 390, 430 et 1080 px : lisibilité, débordements, commandes | À tester visuellement |
+| Chrome ordinateur : navigation, composition et sauvegarde | Réussi sur les scénarios décrits ci-dessus ; import/export réel restant à tester |
+| Largeurs 320, 390 et 430 px et affichage bureau | Contrôle visuel partiel réussi ; toutes les vues ne sont pas couvertes |
 | Safari iPhone : manche tactile et conservation du défilement horizontal | À tester |
 | Safari iPhone : audio après toucher, tempo audible, boucle et arrêt | À tester |
 | Safari iPhone : ajout à l’écran d’accueil et lancement autonome | À tester |
-| PWA : visite en ligne, fermeture, mode avion, réouverture et modification | À tester réellement |
-| URL HTTPS publiée et code source dans un dépôt GitHub dédié | En attente d’accès de publication |
+| PWA : rechargement hors ligne dans Chrome | Réussi via DevTools Offline ; lancement installé et mode avion iPhone restant à tester |
+| URL HTTPS publiée et code source dans un dépôt GitHub dédié | Réussi |
 
 ## Prochaine étape nécessaire
 
-Rendre accessible un dépôt GitHub dédié, puis autoriser l’accès réseau du poste de développement et son authentification GitHub. Le workflow Pages fourni pourra ensuite tester et publier le site. Une fois l’URL disponible, effectuer les scénarios réels ci-dessus, corriger les anomalies observées et relancer les tests concernés avant de déclarer l’application validée.
+Effectuer les scénarios Safari iPhone et installation sur l’écran d’accueil, vérifier le son audible et l’import/export réel, puis corriger et retester toute anomalie observée. La validation iPhone ne peut pas être déclarée depuis Chrome Windows.

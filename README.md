@@ -1,5 +1,9 @@
 # ChordLab
 
+Application : https://s97faitdestest.github.io/chordlab/
+
+Code source : https://github.com/s97faitdestest/chordlab
+
 Atelier de composition et d’apprentissage guitare en français. Sans compte, service externe, dépendance de production ou abonnement. Accordage standard Mi–La–Ré–Sol–Si–Mi. Sons synthétiques via Web Audio ; pas de reconnaissance microphone.
 
 ## Utiliser le projet
@@ -35,7 +39,7 @@ Un workflow `.github/workflows/pages.yml` est fourni. Il exécute les tests avan
 1. Créer un dépôt dédié `chordlab` sur le compte GitHub souhaité. Avec GitHub Free, choisir un dépôt public pour Pages ; le code sera visible publiquement.
 2. Depuis le dossier du projet, ajouter son adresse comme remote `origin` et pousser la branche `main` avec une authentification GitHub autorisée.
 3. Dans Settings → Pages → Build and deployment, choisir GitHub Actions.
-4. Lancer le workflow et attendre le succès du déploiement. Utiliser uniquement l’URL retournée par GitHub Pages ; aucune URL n’est actuellement publiée par ce livrable.
+4. Lancer le workflow et attendre le succès du déploiement. Utiliser uniquement l’URL retournée par GitHub Pages ; l’URL publiée figure en tête de ce document.
 
 Source : https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages
 
@@ -47,4 +51,4 @@ Source Apple : https://support.apple.com/guide/iphone/turn-a-website-into-an-app
 
 ## État de validation
 
-Voir `TEST-REPORT.md`. Les tests Node sont réussis. Les interactions dans un vrai navigateur, le rendu mobile, l’audio audible, Safari iOS et le déploiement ne sont pas encore validés. Le projet reste une version de développement tant que ces vérifications manquent.
+Voir `TEST-REPORT.md`. Les 15 tests Node sont réussis, ainsi que le premier workflow GitHub Actions. Des interactions réelles, les rendus 320/390/430 px et le rechargement hors ligne ont été vérifiés dans Chrome. Safari iOS, l’installation sur iPhone et la qualité sonore audible restent à vérifier.
