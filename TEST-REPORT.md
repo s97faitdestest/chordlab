@@ -1,5 +1,11 @@
 # Rapport de développement et de tests — 17 décembre 2026
 
+## Ajout du générateur de suites
+
+Version avec six thèmes et jusqu’à 100 résultats distincts. Dernier passage local : **22 tests réussis, zéro échec**. Aux 15 tests précédents s’ajoutent sept contrôles : 100 suites uniques conservant le départ et le niveau ; variation entre les six thèmes ; respect du répertoire maîtrisé et de la tonalité ; recherche limitée sans doublons inventés ; pagination et chargement sans mutation préalable du brouillon ; départ depuis le manche et invalidation des résultats après changement de réglage ; limite de sept accords de départ et filtre maîtrisé vide.
+
+Ces nouveaux contrôles sont exécutés avec le DOM simulé du banc Node. Les tests Chrome documentés ci-dessous concernent la version précédente et ne constituent pas une validation des nouvelles commandes du générateur. Le compte rendu final de la publication accompagne cette version après contrôle de la page en ligne.
+
 ## Périmètre et conclusion
 
 Source auditée : `ChordLab.html`, fournie localement par l’utilisateur (34 243 octets). L’original a été conservé sans modification dans le dossier parent. Projet amélioré : ce dossier `chordlab`.

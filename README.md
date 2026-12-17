@@ -1,5 +1,15 @@
 # ChordLab
 
+## Générateur de suites par thème
+
+L’onglet Générateur conserve de zéro à sept accords de départ, dans leur ordre, et complète des suites de 2, 3, 4, 6 ou 8 accords. Six orientations : Mélancolique, Rap sombre, Pop lumineuse, Soul / R&B, Acoustique / folk et Cinématique. Demander 10, 20, 50 ou 100 propositions ; le moteur élimine les doublons de noms et ne compte pas les variantes de doigté comme des suites différentes. Le nombre réel peut être inférieur avec des contraintes fortes.
+
+Le niveau s’applique aux nouveaux accords. Le filtre « accords maîtrisés » restreint uniquement les ajouts. Les accords sélectionnés restent inchangés même si leur difficulté dépasse le niveau choisi ; un avertissement le précise. Une tonalité fixée dans Composer s’applique également au générateur ; en automatique, la tonalité est déduite du départ et modulée par le thème.
+
+Depuis le manche, « Générer des suites » prend l’accord identifié comme départ. Dans Composer, « Ouvrir le générateur » reprend la progression (ses sept premiers accords au maximum). Les départs peuvent ensuite être ajoutés ou retirés dans le générateur.
+
+Les résultats sont paginés par dix. « Écouter » utilise le tempo, le nombre de temps et la boucle du compositeur sans modifier son brouillon ; « Utiliser cette suite » charge la proposition. Enregistrer ensuite dans Composer pour la conserver. Les propositions restent temporaires ; aucune requête réseau ni service payant n’est utilisé pour les produire.
+
 Application : https://s97faitdestest.github.io/chordlab/
 
 Code source : https://github.com/s97faitdestest/chordlab
