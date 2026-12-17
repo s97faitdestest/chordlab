@@ -117,3 +117,11 @@ La programmation audio est testée avec un double Web Audio ; ce contrôle ne co
 
 Vérification Chrome sur URL HTTPS : répertoire de 10 morceaux affiché, filtre Rap / hip-hop ramenant à 2 morceaux, boutons de préécoute passant à Arrêter puis revenant à Écouter les accords, chargement de Gangsta’s Paradise dans Composer avec C–Am–B7–Em, tonalité Mi mineur et titre d'étude. Contrôle visuel à largeur de fenêtre 659 px : fiches en une colonne et commandes lisibles. Ce contrôle ne remplace pas un test mobile réel. Déploiement GitHub Actions réussi : [run 50078048197](https://github.com/s97faitdestest/chordlab/actions/runs/50078048197).
 
+# Simplification de l’utilisation — 17 décembre 2026
+
+Accueil à trois entrées, parcours guidé (accords → ambiance → trois propositions), accès au générateur complet, mode débutant et noms français, tri des morceaux selon les nouvelles positions à apprendre, vue Jouer avec accord courant/suivant et décompte des temps, passage sélectionnable à boucler, ralentissement à 60 BPM et annulation de 20 modifications du brouillon. Le brouillon reste enregistré localement ; l’historique d’annulation est limité à la session.
+
+Tests automatisés : **31/31 réussis**. Les six nouveaux scénarios vérifient les trois parcours et la préférence débutant persistée ; les trois propositions sans écrasement du brouillon ; l’absence de résultat avec un répertoire maîtrisé vide ; le transfert des contraintes au générateur ; l’annulation après suppression/remplacement et la récupération après rechargement ; la plage d’accords, le ralentissement, les temps intermédiaires, le retour en boucle et l’arrêt des temporisateurs ; la vue vide et le nombre d’accords à apprendre.
+
+La lecture utilise Web Audio ; les tests de programmation utilisent un double de cette API. Aucun test Safari sur iPhone réel n’est revendiqué.
+
