@@ -1,3 +1,25 @@
+# Publication audio vérifiée — 18 décembre 2026
+
+Publication effectuée via Chrome connecté à GitHub. Déploiement réussi : https://github.com/s97faitdestest/chordlab/actions/runs/50281799444 (commit distant f10c4c4). Les 34 tests Node ont été relancés avec succès sur le PC. Sur le site HTTPS : lecture démarrée, passage de 4 à 2 temps pendant la lecture, puis boutons − vers 1 temps et + vers 2 temps, décompte adapté et arrêt vérifiés. Rendu contrôlé dans Chrome en émulation 390 × 844. Le réalisme perceptif du son et Safari sur iPhone réel restent à valider.
+
+Les notes suivantes décrivent aussi la préparation initiale dans un environnement distinct, avant résolution du blocage de publication.
+
+# Son acoustique et durée rapide — 18 décembre 2026
+
+État : changements préparés localement, **non publiés** au moment de ce rapport. L’API GitHub a renvoyé 403 « Resource not accessible by integration » sur une création de blob ; aucune branche distante n’a été modifiée.
+
+Le moteur à oscillateurs triangle/sinus est remplacé par une corde pincée à retard fractionnaire, amortissement et modes résonants de caisse. Les notes sont générées et mises en cache localement (16 notes au maximum). Aucun échantillon externe, abonnement ou téléchargement au lancement. Le timbre reste une synthèse : son réalisme perceptif n’est pas considéré comme validé par les tests numériques.
+
+Commandes −/+ et raccourcis 1/2/4/8 temps dans Composer, la vue Jouer et les préécoutes (morceaux/générateur/guide). Une modification durant l’écoute reprend l’accord actuel avec la nouvelle durée, sans repartir au début. Le tempo des préécoutes peut être ajusté par pas de 10 BPM. Les durées de la mélodie de Beethoven restent fixes pour conserver sa synchronisation ; son tempo est réglable. Les préférences sont sauvegardées sur l’appareil.
+
+Vérifications : **34/34 tests Node réussis**, incluant les 31 contrôles existants. Nouveaux contrôles : échantillons bornés et finis, décroissance naturelle et fréquence fondamentale sur trois registres à 44,1 et 48 kHz ; changement de durée pendant la lecture sans perdre l’index ni modifier les accords ; limites des boutons et protection de la mélodie.
+
+Contrôle d’intégration DOM (jsdom, Web Audio simulé) : clics réels sur les boutons du DOM, génération des six sources audio d’Em, passage à un temps pendant la lecture, changement du tempo, mise à jour des temps affichés, barre de préécoute des morceaux et disparition après arrêt. Cette vérification ne constitue ni un test Safari ni une écoute humaine.
+
+Limites de l’environnement actuel : navigateur distant incapable d’accéder au serveur local ; Chromium local incomplet ; téléchargement officiel du navigateur de test refusé par le réseau. Aucun nouveau contrôle visuel dans un navigateur, test Safari/iOS ou jugement d’écoute n’est revendiqué. La version portable est reconstruite et son JavaScript analysé par les tests.
+
+Validation reproductible : `npm test`. Contrôle DOM optionnel : installer jsdom dans un dossier de QA séparé, puis lancer `CHORDLAB_JSDOM=/chemin/node_modules/jsdom node scripts/dom-audio.cjs`. Reconstruction du fichier portable : `node scripts/build-portable.cjs`.
+
 # Rapport de développement et de tests — 17 décembre 2026
 
 ## Ajout du générateur de suites

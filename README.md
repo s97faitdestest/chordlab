@@ -1,3 +1,9 @@
+# Évolution audio du 18 décembre 2026 (publiée)
+
+Timbre de corde pincée avec résonance de caisse, généré localement. Réglages rapides de la durée : −/+, 1, 2, 4 ou 8 temps. Pendant l’écoute, le changement reprend l’accord actuel avec la nouvelle durée. Les préécoutes proposent aussi −/+ 10 BPM. Les durées de mélodie restent verrouillées pour conserver les notes synchronisées.
+
+34 tests automatisés réussis. Consulter TEST-REPORT.md pour les vérifications, limites et la publication via Chrome.
+
 # ChordLab
 
 ## Générateur de suites par thème
